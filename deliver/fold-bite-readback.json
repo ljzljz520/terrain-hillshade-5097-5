@@ -1,0 +1,194 @@
+{
+  "format": "fold-bite-readback",
+  "formatVersion": 1,
+  "title": "折口吃图 · 可回读成件",
+  "generatedAt": "2026-12-06T22:31:40.762Z",
+  "package": {
+    "path": "deliver/mountain-hachure-facet.package.json",
+    "id": "mountain-hachure-facet-package-v1",
+    "format": "mountain-hachure-publication-facet",
+    "sha256": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d"
+  },
+  "readback": {
+    "reloadedFromDisk": true,
+    "verifyPackageAllPass": true,
+    "verifyAssertionCount": 12,
+    "facetAssertionCount": 11,
+    "allPass": true
+  },
+  "bite": {
+    "gatePhrase": "折口吃图",
+    "spineAxis": "north-south",
+    "spineGlobalXM": 1270,
+    "spineColumnF": 63.5,
+    "biteWidthM": 60,
+    "biteStripXMinM": 1240,
+    "biteStripXMaxM": 1300,
+    "biteColumnsMosaic": [
+      62,
+      63,
+      64,
+      65
+    ],
+    "biteColumnsByPage": {
+      "foldout-left": [
+        62,
+        63
+      ],
+      "foldout-right": [
+        0,
+        1
+      ]
+    },
+    "ridge": {
+      "crestRowJ": 33,
+      "crestGlobalYM": 600,
+      "previewRuns": [
+        [
+          0,
+          127
+        ]
+      ],
+      "deliveryRuns": [
+        [
+          0,
+          61
+        ],
+        [
+          66,
+          127
+        ]
+      ],
+      "removedCrestCellCount": 4,
+      "bittenCrestColumns": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "gapBetweenCentersM": 100,
+      "realInterruption": true
+    }
+  },
+  "plates": [
+    {
+      "pageId": "foldout-left",
+      "sourceFace": "source.faces[0] (foldout-left / seam-west)",
+      "plateMapAreaMm": {
+        "x": 14,
+        "y": 24,
+        "w": 182,
+        "h": 182
+      },
+      "bittenLocalCols": [
+        62,
+        63
+      ],
+      "excisedCellCount": 128,
+      "hachureSegmentsTotal": 4096,
+      "hachureSegmentsEatenByBite": 128,
+      "hachureSegmentsRemaining": 3968
+    },
+    {
+      "pageId": "foldout-right",
+      "sourceFace": "source.faces[1] (foldout-right / seam-east)",
+      "plateMapAreaMm": {
+        "x": 14,
+        "y": 24,
+        "w": 182,
+        "h": 182
+      },
+      "bittenLocalCols": [
+        0,
+        1
+      ],
+      "excisedCellCount": 128,
+      "hachureSegmentsTotal": 4096,
+      "hachureSegmentsEatenByBite": 128,
+      "hachureSegmentsRemaining": 3968
+    }
+  ],
+  "continuity": {
+    "gatePhrase": "书脊两边连续的坡影",
+    "light": {
+      "azimuthDeg": 150,
+      "altitudeDeg": 40,
+      "zExaggeration": 1
+    },
+    "seamEdgeMaxAbsDelta": 8.659739592076221e-15,
+    "mosaicSeamMaxAbsDelta": 8.548717289613705e-15,
+    "spinePairMaxAbsDelta": 8.548717289613705e-15,
+    "ridgeCouplet": {
+      "west": {
+        "northFlankShade": 0,
+        "southFlankShade": 0.907865,
+        "contrast": 0.907865,
+        "polarity": 1
+      },
+      "east": {
+        "northFlankShade": 0,
+        "southFlankShade": 0.907865,
+        "contrast": 0.907865,
+        "polarity": 1
+      },
+      "samePolarity": true
+    },
+    "pass": true
+  },
+  "foldPerspective": {
+    "method": "fold-around-north-south-spine + pinhole projection; shade bilinear-sampled from same TerrainCore grid",
+    "foldAngleDeg": 24,
+    "cameraDistanceM": 2600,
+    "crossSpineMaxStep": 0,
+    "baselineMaxStep": 3.219646771412954e-15,
+    "stepRatio": 1,
+    "pass": true
+  },
+  "reverseCheck": {
+    "name": "fold-bite",
+    "rule": "forbidMirrorAcrossSpine；跨页山脊印反（南北翻转）会使脊-坡明暗偶极倒置、山脊被看成谷地",
+    "positive": {
+      "mirrored": false,
+      "reasons": []
+    },
+    "negativeControlANorthSouthFlip": {
+      "id": "mountain-hachure-facet-package-v1::reversed-print-control",
+      "kind": "north-south-reversed-east-page",
+      "caught": true,
+      "reasons": [
+        "存在版心变换非正向（镜像/旋转180/翻面）",
+        "东页脊线行错位 30（应为 33），跨页山脊不对齐"
+      ],
+      "witnesses": {
+        "west": {
+          "northFlankShade": 0,
+          "southFlankShade": 0.907865,
+          "contrast": 0.907865,
+          "polarity": 1
+        },
+        "east": {
+          "northFlankShade": 0.76566,
+          "southFlankShade": 0.76566,
+          "contrast": 0,
+          "polarity": 1
+        },
+        "eastFoundCrestRowJ": 30,
+        "expectedCrestRowJ": 33,
+        "ridgeRowOffset": 3
+      }
+    },
+    "negativeControlBSpineMirror": {
+      "id": "mountain-hachure-facet-package-v1::spine-mirror-control",
+      "kind": "mirror-across-spine-east",
+      "caught": true,
+      "reasons": [
+        "存在版心变换非正向（镜像/旋转180/翻面）"
+      ]
+    },
+    "trapMechanism": {
+      "correctEastContrast": 0.907865,
+      "flippedAtNominalRowContrast": 0
+    }
+  },
+  "report": "verify/fold-bite-report.json"
+}

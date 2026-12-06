@@ -1,0 +1,88 @@
+{
+  "format": "editor-claim-receipt",
+  "formatVersion": 1,
+  "receiptId": "editor-claim-a012f21a86bc99f1",
+  "claimedBy": "制图编辑（cartographic-editor）",
+  "claimedAt": "2026-12-06T22:31:40.799Z",
+  "task": "山地影线的出版分面",
+  "predecessorTask": "山体晕渲",
+  "claimStatement": "制图编辑已亲自领取「山地影线的出版分面」作品（成件包 + 纸图样张 + 折口吃图回读）。经 SHA-256 哈希链对账与同源核心重算，确认纸图样张与成件确实取自 facet/input 输入规格及 tiles/seam-slope-west|east 解析瓦片；「折口吃图」在真实交付中切除第 62–65 列、窄脊中断缺口 100 m 可量可回读；交付门控「书脊两边连续的坡影」实测 ΔI≤8.66e-15、脊侧偶极同向，折页 24° 透视跨脊步长为 0；印反负对照（南北翻转 / 跨脊镜像）均被检出，脊谷误读陷阱有效。领取成立。",
+  "deliverables": {
+    "package": {
+      "path": "deliver/mountain-hachure-facet.package.json",
+      "sha256": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d"
+    },
+    "paperProofSheet": {
+      "path": "deliver/paper-proof-sheet.svg",
+      "sha256": "9ba360616ede5dcb4bb31637ddd2f80533d69de0ed146aca54ae49847062fd12"
+    },
+    "foldBiteReadback": {
+      "path": "deliver/fold-bite-readback.json",
+      "sha256": "4b30c4bdf1985e1e433b7cb3d6f760c0278498064b0e2502da9dc67c224b5871"
+    },
+    "handoff": {
+      "path": "deliver/handoff.json",
+      "sha256": "39443ed2e3a4fd8be3772cfb4b255881a387fec2c26b4329601ec2f09d4bcd83"
+    }
+  },
+  "verifiedWhere": [
+    {
+      "step": 1,
+      "role": "任务输入状态（声明式，不含成件）",
+      "path": "facet/input/mountain-hachure-facet.input.json",
+      "sha256": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+      "note": "制图编辑领取的原始编辑规格：地形来源、光照、版心 mm、书脊咬口、分面编排与交付门控。"
+    },
+    {
+      "step": 2,
+      "role": "确定性地形来源 · 西片 seam-west",
+      "path": "tiles/seam-slope-west.tile.json",
+      "sha256": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+      "note": "tools/build_tiles.py 由 analyticInputId=seam-slope-input-v1 第一次求值生成；西片 64×64、20 m。"
+    },
+    {
+      "step": 3,
+      "role": "确定性地形来源 · 东片 seam-east",
+      "path": "tiles/seam-slope-east.tile.json",
+      "sha256": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1",
+      "note": "同一 analytic（aspect=350°、slope=14°、脊 seam-cross-ridge @Y=600 m）第二次求值；拼回 128×64。"
+    },
+    {
+      "step": 4,
+      "role": "派生成件包（可回读）",
+      "path": "deliver/mountain-hachure-facet.package.json",
+      "sha256": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+      "note": "tools/build_facets.cjs 经 app/js/facet-core.js（与制图画布同源）构建；内嵌完整输入规格、马赛克/双页高程、门控与核验。"
+    },
+    {
+      "step": 5,
+      "role": "纸图样张（接手核验凭证）",
+      "path": "deliver/paper-proof-sheet.svg",
+      "sha256": "9ba360616ede5dcb4bb31637ddd2f80533d69de0ed146aca54ae49847062fd12",
+      "note": "含内嵌晕渲 PNG、矢量影线、咬口切除、100 m 缺口、连续性/透视/负对照证据与 metadata 哈希链。"
+    },
+    {
+      "step": 6,
+      "role": "折口吃图回读件",
+      "path": "deliver/fold-bite-readback.json",
+      "sha256": "4b30c4bdf1985e1e433b7cb3d6f760c0278498064b0e2502da9dc67c224b5871",
+      "note": "tools/fold_bite_check.cjs 从磁盘重载包重算；记录 4 脊格真实切除、各 128 格、影线被吃各 128 段与双负对照。"
+    },
+    {
+      "step": 7,
+      "role": "核验报告",
+      "path": "verify/facet_report.json / verify/fold-bite-report.json",
+      "sha256": null,
+      "note": "facet_report 23 断言；fold-bite-report 11 断言，均 allPass。"
+    }
+  ],
+  "verificationSummary": {
+    "facetReportAllPass": true,
+    "foldBiteReportAllPass": true,
+    "verifyPackageAllPass": true,
+    "assertionChecksPassed": 20,
+    "assertionChecksTotal": 20
+  },
+  "signature": "制图编辑（cartographic-editor）已领取并核实",
+  "report": "verify/editor-claim.json"
+}

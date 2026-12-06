@@ -1,0 +1,274 @@
+{
+  "tool": "tools/editor_claim.cjs",
+  "generatedAt": "2026-12-06T22:31:40.799Z",
+  "claimant": {
+    "role": "cartographic-editor",
+    "name": "制图编辑",
+    "workspace": "/workspace"
+  },
+  "work": {
+    "id": "mountain-hachure-facet-package-v1",
+    "title": "山地影线的出版分面"
+  },
+  "claimStatement": "制图编辑已亲自领取「山地影线的出版分面」作品（成件包 + 纸图样张 + 折口吃图回读）。经 SHA-256 哈希链对账与同源核心重算，确认纸图样张与成件确实取自 facet/input 输入规格及 tiles/seam-slope-west|east 解析瓦片；「折口吃图」在真实交付中切除第 62–65 列、窄脊中断缺口 100 m 可量可回读；交付门控「书脊两边连续的坡影」实测 ΔI≤8.66e-15、脊侧偶极同向，折页 24° 透视跨脊步长为 0；印反负对照（南北翻转 / 跨脊镜像）均被检出，脊谷误读陷阱有效。领取成立。",
+  "provenance": [
+    {
+      "step": 1,
+      "role": "任务输入状态（声明式，不含成件）",
+      "path": "facet/input/mountain-hachure-facet.input.json",
+      "sha256": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+      "note": "制图编辑领取的原始编辑规格：地形来源、光照、版心 mm、书脊咬口、分面编排与交付门控。"
+    },
+    {
+      "step": 2,
+      "role": "确定性地形来源 · 西片 seam-west",
+      "path": "tiles/seam-slope-west.tile.json",
+      "sha256": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+      "note": "tools/build_tiles.py 由 analyticInputId=seam-slope-input-v1 第一次求值生成；西片 64×64、20 m。"
+    },
+    {
+      "step": 3,
+      "role": "确定性地形来源 · 东片 seam-east",
+      "path": "tiles/seam-slope-east.tile.json",
+      "sha256": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1",
+      "note": "同一 analytic（aspect=350°、slope=14°、脊 seam-cross-ridge @Y=600 m）第二次求值；拼回 128×64。"
+    },
+    {
+      "step": 4,
+      "role": "派生成件包（可回读）",
+      "path": "deliver/mountain-hachure-facet.package.json",
+      "sha256": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+      "note": "tools/build_facets.cjs 经 app/js/facet-core.js（与制图画布同源）构建；内嵌完整输入规格、马赛克/双页高程、门控与核验。"
+    },
+    {
+      "step": 5,
+      "role": "纸图样张（接手核验凭证）",
+      "path": "deliver/paper-proof-sheet.svg",
+      "sha256": "9ba360616ede5dcb4bb31637ddd2f80533d69de0ed146aca54ae49847062fd12",
+      "note": "含内嵌晕渲 PNG、矢量影线、咬口切除、100 m 缺口、连续性/透视/负对照证据与 metadata 哈希链。"
+    },
+    {
+      "step": 6,
+      "role": "折口吃图回读件",
+      "path": "deliver/fold-bite-readback.json",
+      "sha256": "4b30c4bdf1985e1e433b7cb3d6f760c0278498064b0e2502da9dc67c224b5871",
+      "note": "tools/fold_bite_check.cjs 从磁盘重载包重算；记录 4 脊格真实切除、各 128 格、影线被吃各 128 段与双负对照。"
+    },
+    {
+      "step": 7,
+      "role": "核验报告",
+      "path": "verify/facet_report.json / verify/fold-bite-report.json",
+      "sha256": null,
+      "note": "facet_report 23 断言；fold-bite-report 11 断言，均 allPass。"
+    }
+  ],
+  "hashChain": {
+    "input": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+    "westTile": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+    "eastTile": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1",
+    "package": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+    "proof": "9ba360616ede5dcb4bb31637ddd2f80533d69de0ed146aca54ae49847062fd12",
+    "handoff": "39443ed2e3a4fd8be3772cfb4b255881a387fec2c26b4329601ec2f09d4bcd83",
+    "readback": "4b30c4bdf1985e1e433b7cb3d6f760c0278498064b0e2502da9dc67c224b5871"
+  },
+  "checks": [
+    {
+      "name": "领取 bundle 文件存在：facet/input/mountain-hachure-facet.input.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：tiles/seam-slope-west.tile.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：tiles/seam-slope-east.tile.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：deliver/mountain-hachure-facet.package.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：deliver/paper-proof-sheet.svg",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：deliver/handoff.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：deliver/fold-bite-readback.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：verify/facet_report.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "领取 bundle 文件存在：verify/fold-bite-report.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "成件包内嵌 inputRef.sha256 = 输入文件实算哈希",
+      "pass": true,
+      "detail": {
+        "recorded": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+        "actual": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee"
+      }
+    },
+    {
+      "name": "成件包内嵌两片瓦片 sha256 = 磁盘实算哈希",
+      "pass": true,
+      "detail": [
+        {
+          "id": "seam-west",
+          "recorded": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+          "actual": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5"
+        },
+        {
+          "id": "seam-east",
+          "recorded": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1",
+          "actual": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1"
+        }
+      ]
+    },
+    {
+      "name": "handoff 清单哈希与实算一致（input/package/proof）",
+      "pass": true,
+      "detail": {
+        "handoff": {
+          "input": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+          "package": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+          "proof": "9ba360616ede5dcb4bb31637ddd2f80533d69de0ed146aca54ae49847062fd12"
+        },
+        "actual": {
+          "input": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+          "westTile": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+          "eastTile": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1",
+          "package": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+          "proof": "9ba360616ede5dcb4bb31637ddd2f80533d69de0ed146aca54ae49847062fd12",
+          "handoff": "39443ed2e3a4fd8be3772cfb4b255881a387fec2c26b4329601ec2f09d4bcd83",
+          "readback": "4b30c4bdf1985e1e433b7cb3d6f760c0278498064b0e2502da9dc67c224b5871"
+        }
+      }
+    },
+    {
+      "name": "fold-bite-readback 记录的包哈希 = 实算包哈希且回读通过",
+      "pass": true,
+      "detail": {
+        "readbackPackageSha": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+        "actual": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+        "readback": {
+          "reloadedFromDisk": true,
+          "verifyPackageAllPass": true,
+          "verifyAssertionCount": 12,
+          "facetAssertionCount": 11,
+          "allPass": true
+        }
+      }
+    },
+    {
+      "name": "纸图样张 metadata 可解析且哈希链自洽",
+      "pass": true,
+      "detail": {
+        "metaPackage": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d"
+      }
+    },
+    {
+      "name": "纸图样张包含任务短语与交接文件名（出处可按图索骥）",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "样张 metadata 门控全过、缺口 100 m、连续性/透视/朝向/负对照齐备",
+      "pass": true,
+      "detail": {
+        "gates": {
+          "inputArtifactSeparated": true,
+          "spineGeometryMatchesInput": true,
+          "previewRidgeContinuous": true,
+          "deliveryRidgeRealInterruption": true,
+          "spineSlopeShadowContinuous": true,
+          "foldPerspectiveContinuity": true,
+          "hachuresSplitAlongSpine": true
+        },
+        "interruption": {
+          "removedCrestCellCount": 4,
+          "gapBetweenCentersM": 100,
+          "bittenCrestColumns": [
+            62,
+            63,
+            64,
+            65
+          ]
+        },
+        "continuity": {
+          "edgeMaxAbsDelta": 8.659739592076221e-15,
+          "spinePairMaxAbsDelta": 8.548717289613705e-15,
+          "polarityWest": 1,
+          "polarityEast": 1
+        },
+        "perspective": {
+          "pass": true,
+          "crossSpineMaxStep": 0,
+          "stepRatio": 1
+        },
+        "orientation": {
+          "mirrored": false,
+          "reasons": []
+        },
+        "reverseControl": {
+          "caught": true,
+          "reasons": [
+            "存在版心变换非正向（镜像/旋转180/翻面）",
+            "东页脊线行错位 30（应为 33），跨页山脊不对齐"
+          ]
+        }
+      }
+    },
+    {
+      "name": "verify/facet_report.json 全断言通过",
+      "pass": true,
+      "detail": {
+        "assertions": 23,
+        "failed": []
+      }
+    },
+    {
+      "name": "verify/fold-bite-report.json 全断言通过（含两个负对照）",
+      "pass": true,
+      "detail": {
+        "assertions": 11,
+        "failed": []
+      }
+    },
+    {
+      "name": "领取前再跑一次 FC.verifyPackage（画布同源核心）12 断言全过",
+      "pass": true,
+      "detail": {
+        "passed": 12,
+        "total": 12
+      }
+    },
+    {
+      "name": "领取对象与输入 addressedTo 一致（「山地影线的出版分面」接手制图编辑）",
+      "pass": true,
+      "detail": {
+        "addressedTo": "「山地影线的出版分面」接手制图编辑",
+        "pkgHandedTo": "「山地影线的出版分面」接手制图编辑"
+      }
+    }
+  ],
+  "allPass": true
+}

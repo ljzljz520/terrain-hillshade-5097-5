@@ -11,7 +11,12 @@
     "node-checks": "node tools/run_node_checks.cjs",
     "compare": "python3 -I tools/compare_reports.py",
     "build-tiles": "python3 -I tools/build_tiles.py",
-    "e2e": "node tools/e2e_browser.mjs"
+    "e2e": "node tools/e2e_browser.mjs",
+    "build-facets": "node tools/build_facets.cjs",
+    "facet-checks": "node tools/run_facet_checks.cjs",
+    "facet-bite": "node tools/fold_bite_check.cjs",
+    "facet-claim": "node tools/editor_claim.cjs",
+    "e2e-facet": "node tools/e2e_facet.mjs"
   },
   "repository": {
     "type": "git",

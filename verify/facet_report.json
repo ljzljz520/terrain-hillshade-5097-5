@@ -1,0 +1,359 @@
+{
+  "tool": "tools/run_facet_checks.cjs",
+  "core": "app/js/facet-core.js + app/js/terrain-core.js",
+  "generatedAt": "2026-12-06T22:31:40.600Z",
+  "target": {
+    "input": "facet/input/mountain-hachure-facet.input.json",
+    "package": "deliver/mountain-hachure-facet.package.json",
+    "proofSheet": "deliver/paper-proof-sheet.svg",
+    "handoff": "deliver/handoff.json"
+  },
+  "hashes": {
+    "inputSha256": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+    "packageSha256": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+    "tileSha256": {
+      "seam-west": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+      "seam-east": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1"
+    }
+  },
+  "packageVerify": {
+    "allPass": true,
+    "checkCount": 12
+  },
+  "metrics": {
+    "spine": {
+      "spineXM": 1270,
+      "biteColumns": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "biteByPage": {
+        "foldout-left": [
+          62,
+          63
+        ],
+        "foldout-right": [
+          0,
+          1
+        ]
+      }
+    },
+    "interruption": {
+      "realInterruption": true,
+      "bittenCrestColumns": [
+        62,
+        63,
+        64,
+        65
+      ],
+      "removedCrestCellCount": 4,
+      "runs": [
+        {
+          "colFrom": 0,
+          "colTo": 61,
+          "xFromM": 0,
+          "xToM": 1220
+        },
+        {
+          "colFrom": 66,
+          "colTo": 127,
+          "xFromM": 1320,
+          "xToM": 2540
+        }
+      ],
+      "westLastCol": 61,
+      "eastFirstCol": 66,
+      "westEndXM": 1220,
+      "eastStartXM": 1320,
+      "gapBetweenCentersM": 100,
+      "gapWiderThanRidgeWidth": true
+    },
+    "continuity": {
+      "edgeMaxAbsDelta": 8.659739592076221e-15,
+      "mosaicSeamMaxAbsDelta": 8.548717289613705e-15,
+      "spinePairMaxAbsDelta": 8.548717289613705e-15
+    },
+    "perspective": {
+      "pass": true,
+      "stepRatio": 1
+    },
+    "hachureCounts": {
+      "cover": 8192,
+      "west": 4096,
+      "east": 4096
+    },
+    "hachureSegmentsEaten": {
+      "foldout-left": 128,
+      "foldout-right": 128
+    }
+  },
+  "assertions": [
+    {
+      "name": "成件包文件存在",
+      "pass": true,
+      "detail": {
+        "path": "deliver/mountain-hachure-facet.package.json"
+      }
+    },
+    {
+      "name": "成件包格式标识与状态种类",
+      "pass": true,
+      "detail": {
+        "format": "mountain-hachure-publication-facet",
+        "stateKind": "publication-facet-artifact"
+      }
+    },
+    {
+      "name": "回读重算：成件包格式标识",
+      "pass": true,
+      "detail": {
+        "format": "mountain-hachure-publication-facet",
+        "stateKind": "publication-facet-artifact"
+      }
+    },
+    {
+      "name": "回读重算：输入状态与成件状态分离且记录 inputRef",
+      "pass": true,
+      "detail": {
+        "inputId": "mountain-hachure-facet-input-v1",
+        "inputRef": "facet/input/mountain-hachure-facet.input.json"
+      }
+    },
+    {
+      "name": "回读重算：包内马赛克高程 = 左右页高程拼接（可离线回读）",
+      "pass": true,
+      "detail": {
+        "mosaic": "128×64"
+      }
+    },
+    {
+      "name": "回读重算：书脊/咬口几何与输入声明一致",
+      "pass": true,
+      "detail": {
+        "spineXM": 1270,
+        "biteCols": [
+          62,
+          63,
+          64,
+          65
+        ],
+        "byPage": {
+          "foldout-left": [
+            62,
+            63
+          ],
+          "foldout-right": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "回读重算：预览模式脊线连续",
+      "pass": true,
+      "detail": {
+        "runs": [
+          [
+            0,
+            127
+          ]
+        ]
+      }
+    },
+    {
+      "name": "回读重算：真实交付下窄脊真实中断（咬口切除 4 个脊格、缺口 100 m）",
+      "pass": true,
+      "detail": {
+        "removed": 4,
+        "gapM": 100,
+        "bitten": [
+          62,
+          63,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "name": "回读重算：包内 delivery 记录与重算中断一致",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "回读重算：书脊两边连续的坡影（接缝探针 + 脊侧偶极同向）",
+      "pass": true,
+      "detail": {
+        "edgeMaxDelta": 8.659739592076221e-15,
+        "mosaicMaxDelta": 8.548717289613705e-15,
+        "spinePairMax": 8.548717289613705e-15,
+        "polarityW": 1,
+        "polarityE": 1
+      }
+    },
+    {
+      "name": "回读重算：折页透视跨脊连续性通过",
+      "pass": true,
+      "detail": {
+        "crossStep": 0,
+        "baseStep": 3.219646771412954e-15,
+        "ratio": 1
+      }
+    },
+    {
+      "name": "回读重算：影线按坡向生成且咬口确实吃掉内缘影线",
+      "pass": true,
+      "detail": {
+        "counts": {
+          "west": 4096,
+          "east": 4096,
+          "cover": 8192
+        },
+        "eaten": {
+          "foldout-left": 128,
+          "foldout-right": 128
+        }
+      }
+    },
+    {
+      "name": "回读重算：正式成件无印反/镜像（朝向检测阴性）",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "回读重算：反向复核负对照：印反东页被检出（脊谷倒置陷阱有效）",
+      "pass": true,
+      "detail": {
+        "reasons": [
+          "存在版心变换非正向（镜像/旋转180/翻面）",
+          "东页脊线行错位 30（应为 33），跨页山脊不对齐"
+        ],
+        "witnesses": {
+          "west": {
+            "northFlankShade": 0,
+            "southFlankShade": 0.907865,
+            "contrast": 0.907865,
+            "polarity": 1
+          },
+          "east": {
+            "northFlankShade": 0.76566,
+            "southFlankShade": 0.76566,
+            "contrast": 0,
+            "polarity": 1
+          },
+          "eastFoundCrestRowJ": 30,
+          "expectedCrestRowJ": 33,
+          "ridgeRowOffset": 3
+        }
+      }
+    },
+    {
+      "name": "包内 inputRef.sha256 与输入文件一致",
+      "pass": true,
+      "detail": {
+        "packageRecorded": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+        "recomputed": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee"
+      }
+    },
+    {
+      "name": "包内两片来源瓦片 sha256 与磁盘文件一致",
+      "pass": true,
+      "detail": {
+        "seam-west": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+        "seam-east": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1"
+      }
+    },
+    {
+      "name": "交接清单记录的包/输入哈希与实算一致",
+      "pass": true,
+      "detail": {
+        "handoffPackageSha": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+        "packageSha": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+        "handoffInputSha": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+        "inputSha": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee"
+      }
+    },
+    {
+      "name": "交接清单门控全过且关键事实（缺口 100 m）正确",
+      "pass": true,
+      "detail": {
+        "allPass": true,
+        "gap": 100,
+        "bite": [
+          62,
+          63,
+          64,
+          65
+        ]
+      }
+    },
+    {
+      "name": "纸图样张含机器可读 metadata 且 JSON 可解析",
+      "pass": true,
+      "detail": {
+        "sheet": "deliver/paper-proof-sheet.svg"
+      }
+    },
+    {
+      "name": "样张 metadata 哈希链与实算一致（input/tiles/package）",
+      "pass": true,
+      "detail": {
+        "metaPackage": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+        "packageSha": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d"
+      }
+    },
+    {
+      "name": "样张 metadata 门控全过、缺口 100 m、朝向阴性、负对照已检出",
+      "pass": true,
+      "detail": {
+        "gates": {
+          "inputArtifactSeparated": true,
+          "spineGeometryMatchesInput": true,
+          "previewRidgeContinuous": true,
+          "deliveryRidgeRealInterruption": true,
+          "spineSlopeShadowContinuous": true,
+          "foldPerspectiveContinuity": true,
+          "hachuresSplitAlongSpine": true
+        },
+        "interruption": {
+          "removedCrestCellCount": 4,
+          "gapBetweenCentersM": 100,
+          "bittenCrestColumns": [
+            62,
+            63,
+            64,
+            65
+          ]
+        },
+        "orientation": {
+          "mirrored": false,
+          "reasons": []
+        },
+        "reverseControl": {
+          "caught": true,
+          "reasons": [
+            "存在版心变换非正向（镜像/旋转180/翻面）",
+            "东页脊线行错位 30（应为 33），跨页山脊不对齐"
+          ]
+        }
+      }
+    },
+    {
+      "name": "样张正文包含全部规定中文短语",
+      "pass": true,
+      "detail": {
+        "missing": []
+      }
+    },
+    {
+      "name": "样张 SVG 为合法 XML（由构建器写出且含 </svg> 闭合）",
+      "pass": true,
+      "detail": {
+        "chars": 1771892
+      }
+    }
+  ],
+  "allPass": true
+}

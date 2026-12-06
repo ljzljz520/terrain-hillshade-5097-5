@@ -1,0 +1,142 @@
+{
+  "format": "mountain-hachure-facet-input",
+  "formatVersion": 1,
+  "stateKind": "publication-facet-input",
+  "id": "mountain-hachure-facet-input-v1",
+  "title": "山地影线的出版分面 · 编辑输入状态",
+  "subtitle": "同一坡既可绘进立体封面，也可顺装订缝拆到折页背面",
+  "addressedTo": "「山地影线的出版分面」接手制图编辑",
+  "separationRule": "本文件只声明编辑输入（地形采样来源、光照、版心与书脊咬口几何、分面编排）；任何渲染栅格、影线、核验结论与可回读成件均由 tools/build_facets.cjs 经 app/js/facet-core.js 派生到 deliver/，输入本身不含成件状态。",
+  "source": {
+    "group": "seam-pair",
+    "tiles": [
+      "tiles/seam-slope-west.tile.json",
+      "tiles/seam-slope-east.tile.json"
+    ],
+    "analyticInputId": "seam-slope-input-v1",
+    "terrainSampling": "两幅 64×64、格距 20 m 的解析斜坡瓦片按西→东拼为 128×64 连续地形采样；同一 analytic 平面（aspect=350°、slope=14°、z0=1600 m）与同一条东西向窄脊 seam-cross-ridge（at_m=600、半宽 20 m、振幅 45 m、三角）分 west-pass/east-pass 两次求值。",
+    "ridgeCrossing": {
+      "id": "seam-cross-ridge",
+      "axis": "east-west",
+      "crestRowJ": 33,
+      "crestGlobalYM": 600.0,
+      "widthM": 20.0,
+      "amplitudeM": 45.0,
+      "note": "脊尖仅第 33 行拿到完整增量（原生分辨率下为一行窄脊），垂直横跨南北向书脊。"
+    }
+  },
+  "samplingFrame": {
+    "dx_m": 20.0,
+    "dy_m": 20.0,
+    "mosaicNx": 128,
+    "mosaicNy": 64,
+    "westOriginX_m": 0.0,
+    "eastOriginX_m": 1280.0,
+    "spineGlobalXM": 1270.0,
+    "spineProvenance": "tiles/seam-slope-west.tile.json#seam.seamGlobalXM（西片第63列中心 X=1260，东片第0列中心 X=1280，书脊/拼缝位于 X=1270）",
+    "columnOfSpineInMosaic": 63.5
+  },
+  "light": {
+    "azimuthDeg": 150.0,
+    "altitudeDeg": 40.0,
+    "zExaggeration": 1.0,
+    "convention": "光照来向罗盘方位角（正北=0，顺时针）+ 太阳高度角；与 seam-pair 的 lighting.seamProbe 完全同口径，保证书脊两侧坡影由同一光照计算。"
+  },
+  "hachureStyle": {
+    "strokeColor": "#2b2620",
+    "crestColor": "#8a2f1d",
+    "minSlopeDeg": 3.0,
+    "maxSlopeRefDeg": 35.0,
+    "segmentEveryCells": 1,
+    "minLengthCells": 0.34,
+    "maxLengthCells": 0.92,
+    "minWeight": 0.10,
+    "maxWeight": 0.30,
+    "inkBaseOpacity": 0.26,
+    "inkSlopeGain": 0.52,
+    "lightModulation": 0.22,
+    "orientationRule": "影线段沿下坡方向（坡向 aspect）绘制；坡度越陡、背阴越重，线越粗越深。"
+  },
+  "plateCore": {
+    "unit": "mm",
+    "note": "版心（页面/印版几何、书脊与咬口）与地形采样（米制 ENU 网格）显式分离；版心只持有映射与裁切规则，不修改地形原值。",
+    "cover": {
+      "id": "cover-3d",
+      "role": "立体封面",
+      "composition": "continuous-single-plate",
+      "pageWidthMm": 210.0,
+      "pageHeightMm": 297.0,
+      "mapAreaMm": { "x": 16.0, "y": 30.0, "w": 178.0, "h": 150.0 },
+      "transform": { "mirror": false, "determinant": 1, "rotationDeg": 0 },
+      "note": "同一坡的 128×64 连续采样整幅绘入封面，脊线连续、不拆书脊。"
+    },
+    "foldout": {
+      "id": "foldout-back",
+      "role": "折页背面",
+      "spreadWidthMm": 420.0,
+      "pageHeightMm": 297.0,
+      "pages": [
+        {
+          "id": "foldout-left",
+          "role": "折页背面 · 左页（西片 seam-west）",
+          "tileId": "seam-west",
+          "mosaicColOffset": 0,
+          "pageWidthMm": 210.0,
+          "pageHeightMm": 297.0,
+          "mapAreaMm": { "x": 14.0, "y": 24.0, "w": 182.0, "h": 182.0 },
+          "spineSide": "right",
+          "transform": { "mirror": false, "determinant": 1, "rotationDeg": 0 }
+        },
+        {
+          "id": "foldout-right",
+          "role": "折页背面 · 右页（东片 seam-east）",
+          "tileId": "seam-east",
+          "mosaicColOffset": 64,
+          "pageWidthMm": 210.0,
+          "pageHeightMm": 297.0,
+          "mapAreaMm": { "x": 14.0, "y": 24.0, "w": 182.0, "h": 182.0 },
+          "spineSide": "left",
+          "transform": { "mirror": false, "determinant": 1, "rotationDeg": 0 }
+        }
+      ],
+      "spine": {
+        "axis": "north-south",
+        "globalXM": 1270.0,
+        "gutterMm": 14.0,
+        "biteWidthM": 60.0,
+        "biteRule": "cell-center-within-strip",
+        "biteColumnsMosaic": [62, 63, 64, 65],
+        "biteColumnsByPage": {
+          "foldout-left": [62, 63],
+          "foldout-right": [0, 1]
+        },
+        "note": "装订缝会吃掉窄山脊：以书脊 X=1270 m 为中心、宽 60 m 的咬口条带覆盖马赛克第 62..65 列；脊尖行 j=33 跨书脊的 4 个脊格全部落入咬口。真实交付时这些格从两页印版切除（山脊真实中断），画布预览仅以咬口虚线提示、保留像素。"
+      }
+    }
+  },
+  "delivery": {
+    "defaultCanvasMode": "preview",
+    "modes": {
+      "preview": "制图画布编辑/预览：拼回连续地形，脊线完整，咬口仅作导览叠加。",
+      "delivery": "真实交付：按咬口把第 62..65 列从折页两页成件中真实切除，窄脊断为东西两段，缺口可量。"
+    },
+    "ridgeInterruptionMustBeReal": true,
+    "requireSpineShadeContinuity": true,
+    "forbidMirrorAcrossSpine": true,
+    "reverseCheck": "fold-bite",
+    "deliveryGatePhrase": "书脊两边连续的坡影"
+  },
+  "artifacts": {
+    "package": "deliver/mountain-hachure-facet.package.json",
+    "paperProofSheet": "deliver/paper-proof-sheet.svg",
+    "foldBiteReadback": "deliver/fold-bite-readback.json",
+    "handoff": "deliver/handoff.json",
+    "editorClaimReceipt": "deliver/editor-claim-receipt.json",
+    "reports": [
+      "verify/facet_report.json",
+      "verify/fold-bite-report.json",
+      "verify/editor-claim.json",
+      "verify/facet_e2e_report.json"
+    ]
+  }
+}

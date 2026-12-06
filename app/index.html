@@ -23,6 +23,8 @@
     <button id="exportTileBtn" class="btn" type="button" title="把当前解析输入与画布编辑状态导出为 .tile.json">保存为瓦片</button>
   </div>
   <div class="top-actions">
+    <button id="facetDeskBtn" class="btn btn-facet" type="button">山地影线 · 出版分面交付台</button>
+    <a class="btn btn-proof" id="paperProofLink" href="../deliver/paper-proof-sheet.svg" target="_blank" rel="noopener">纸图样张</a>
     <button id="verifyBtn" class="btn btn-primary" type="button">瓦片核验 · 原值回查</button>
     <button id="checksBtn" class="btn" type="button">拼缝 / 坡向核验</button>
     <a class="btn" href="../verify/comparison.json" target="_blank" rel="noopener">双侧比对报告</a>
@@ -133,9 +135,64 @@
   </div>
 </div>
 
+<div class="modal-overlay" id="facetModal" hidden>
+  <div class="modal modal-facet">
+    <div class="modal-head">
+      <h2>山地影线的出版分面 · 交付台 —— 输入状态 / 成件状态分离，折口吃图可回读</h2>
+      <button class="modal-close" data-close="facetModal" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body facet-body">
+      <div class="facet-toolbar">
+        <div class="seg" role="group" aria-label="分面视图">
+          <button class="seg-btn" id="facetViewFold" data-view="fold" type="button">折页背面 · 左右页分版</button>
+          <button class="seg-btn" id="facetViewCover" data-view="cover" type="button">立体封面 · 连续单版</button>
+        </div>
+        <div class="seg" role="group" aria-label="画布模式">
+          <button class="seg-btn" id="facetModePreview" data-mode="preview" type="button">画布预览（脊连续）</button>
+          <button class="seg-btn" id="facetModeDelivery" data-mode="delivery" type="button">真实交付（折口吃图）</button>
+        </div>
+        <div class="facet-tool-actions">
+          <button class="btn btn-small" id="facetOpenPkgBtn" type="button">打开成件包…</button>
+          <input type="file" id="facetPkgInput" accept=".json,application/json" hidden>
+          <button class="btn btn-small" id="facetExportPkgBtn" type="button">导出当前成件包</button>
+          <a class="btn btn-small btn-proof" id="facetProofLink" href="../deliver/paper-proof-sheet.svg" target="_blank" rel="noopener">纸图样张 SVG</a>
+          <button class="btn btn-small btn-primary" id="facetClaimBtn" type="button">制图编辑领取 · 复核</button>
+        </div>
+      </div>
+      <div id="facetBadges" class="facet-badges"></div>
+      <div class="facet-grid">
+        <div class="facet-stage">
+          <canvas id="facetCanvas" aria-label="出版分面画布：晕渲与矢量影线"></canvas>
+          <div class="facet-hint" id="facetHint">正在加载出版分面成件包…</div>
+        </div>
+        <aside class="facet-side">
+          <section class="facet-panel">
+            <h3>成件状态 · 门控</h3>
+            <div id="facetStatusBody" class="facet-kv"><span class="muted">加载中…</span></div>
+          </section>
+          <section class="facet-panel">
+            <h3>折口吃图 · 咬口回读</h3>
+            <div id="facetBiteBody"><span class="muted">加载中…</span></div>
+          </section>
+          <section class="facet-panel">
+            <h3>折页透视 · 书脊连续坡影</h3>
+            <div id="foldPerspectiveMini"><span class="muted">加载中…</span></div>
+          </section>
+          <section class="facet-panel facet-claim-panel">
+            <h3>制图编辑亲自领取 · 出处核实</h3>
+            <div id="facetClaimBody"><span class="muted">正在读取 verify/editor-claim.json…</span></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast" hidden></div>
 
 <script src="js/terrain-core.js"></script>
+<script src="js/facet-core.js"></script>
 <script src="js/app.js"></script>
+<script src="js/facet-desk.js"></script>
 </body>
 </html>

@@ -1,0 +1,199 @@
+{
+  "tool": "tools/fold_bite_check.cjs",
+  "generatedAt": "2026-12-06T22:31:40.762Z",
+  "targetPackage": "deliver/mountain-hachure-facet.package.json",
+  "packageSha256": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+  "method": "reload artifact from disk; recompute via app/js/facet-core.js (same core as canvas)",
+  "assertions": [
+    {
+      "name": "成件包磁盘回读：verifyPackage 12 断言全过",
+      "pass": true,
+      "detail": {
+        "passed": 12,
+        "total": 12,
+        "failed": []
+      }
+    },
+    {
+      "name": "书脊几何与输入声明一致（X=1270，列 62–65，分页映射正确）",
+      "pass": true,
+      "detail": {
+        "spineXM": 1270,
+        "biteColumns": [
+          62,
+          63,
+          64,
+          65
+        ],
+        "byPage": {
+          "foldout-left": [
+            62,
+            63
+          ],
+          "foldout-right": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "折口吃图真实中断：切除 4 个脊格、东西残段、脊心缺口 100 m",
+      "pass": true,
+      "detail": {
+        "removed": 4,
+        "gapM": 100,
+        "runs": [
+          {
+            "colFrom": 0,
+            "colTo": 61,
+            "xFromM": 0,
+            "xToM": 1220
+          },
+          {
+            "colFrom": 66,
+            "colTo": 127,
+            "xFromM": 1320,
+            "xToM": 2540
+          }
+        ]
+      }
+    },
+    {
+      "name": "包内 delivery.pages 记录的切除格数 = 每页咬口列数 × 64 行（各 128）",
+      "pass": true,
+      "detail": [
+        {
+          "id": "foldout-left",
+          "bittenLocalCols": [
+            62,
+            63
+          ],
+          "excisedCellCount": 128
+        },
+        {
+          "id": "foldout-right",
+          "bittenLocalCols": [
+            0,
+            1
+          ],
+          "excisedCellCount": 128
+        }
+      ]
+    },
+    {
+      "name": "顺装订缝拆影线：两页影线均生成且咬口确实吃掉内缘段（各 128 段）",
+      "pass": true,
+      "detail": {
+        "totals": {
+          "left": 4096,
+          "right": 4096
+        },
+        "eaten": {
+          "left": 128,
+          "right": 128
+        }
+      }
+    },
+    {
+      "name": "交付门控「书脊两边连续的坡影」：接缝 ΔI≈1e-15 且脊侧偶极同向",
+      "pass": true,
+      "detail": {
+        "gatePhrase": "书脊两边连续的坡影",
+        "edgeMaxDelta": 8.659739592076221e-15,
+        "mosaicMaxDelta": 8.548717289613705e-15,
+        "spinePairMax": 8.548717289613705e-15,
+        "polarity": {
+          "west": 1,
+          "east": 1
+        }
+      }
+    },
+    {
+      "name": "折页透视（24° 折起 + 针孔）跨脊步长不大于页内基线 1.5 倍且近零",
+      "pass": true,
+      "detail": {
+        "foldAngleDeg": 24,
+        "crossStep": 0,
+        "baseStep": 3.219646771412954e-15,
+        "ratio": 1
+      }
+    },
+    {
+      "name": "正式成件朝向检测为阴性（无镜像/翻转/脊行错位）",
+      "pass": true,
+      "detail": {
+        "mirrored": false,
+        "reasons": [],
+        "witnesses": {
+          "west": {
+            "northFlankShade": 0,
+            "southFlankShade": 0.907865,
+            "contrast": 0.907865,
+            "polarity": 1
+          },
+          "east": {
+            "northFlankShade": 0,
+            "southFlankShade": 0.907865,
+            "contrast": 0.907865,
+            "polarity": 1
+          },
+          "eastFoundCrestRowJ": 33,
+          "expectedCrestRowJ": 33,
+          "ridgeRowOffset": 0
+        }
+      }
+    },
+    {
+      "name": "反向复核负对照 A（东页南北翻转印反）被检出：脊行 30≠33 + 变换缺陷",
+      "pass": true,
+      "detail": {
+        "reasons": [
+          "存在版心变换非正向（镜像/旋转180/翻面）",
+          "东页脊线行错位 30（应为 33），跨页山脊不对齐"
+        ],
+        "witnesses": {
+          "west": {
+            "northFlankShade": 0,
+            "southFlankShade": 0.907865,
+            "contrast": 0.907865,
+            "polarity": 1
+          },
+          "east": {
+            "northFlankShade": 0.76566,
+            "southFlankShade": 0.76566,
+            "contrast": 0,
+            "polarity": 1
+          },
+          "eastFoundCrestRowJ": 30,
+          "expectedCrestRowJ": 33,
+          "ridgeRowOffset": 3
+        }
+      }
+    },
+    {
+      "name": "反向复核负对照 B（跨书脊 E–W 镜像东页）被检出（镜像变换/determinant=-1）",
+      "pass": true,
+      "detail": {
+        "reasons": [
+          "存在版心变换非正向（镜像/旋转180/翻面）"
+        ]
+      }
+    },
+    {
+      "name": "负对照陷阱机理成立：翻转后在标称脊行 j=33 处偶极对比塌缩（0.908 → 0），脊会被误读为谷",
+      "pass": true,
+      "detail": {
+        "correctEastContrast": 0.907865,
+        "flippedAtJ33Contrast": 0,
+        "flippedWitness": {
+          "northFlankShade": 0.76566,
+          "southFlankShade": 0.76566,
+          "contrast": 0,
+          "polarity": 1
+        }
+      }
+    }
+  ],
+  "allPass": true
+}

@@ -1,0 +1,176 @@
+{
+  "format": "mountain-hachure-facet-handoff",
+  "formatVersion": 1,
+  "id": "mountain-hachure-facet-handoff-v1",
+  "title": "「山地影线的出版分面」机器可读交接清单",
+  "predecessor": {
+    "task": "山体晕渲（hillshade）",
+    "core": "app/js/terrain-core.js",
+    "tilePipeline": "tools/build_tiles.py"
+  },
+  "successorTask": "山地影线的出版分面",
+  "addressedTo": "「山地影线的出版分面」接手制图编辑",
+  "generatedAt": "2026-12-06T22:31:40.409Z",
+  "stateSeparation": {
+    "inputState": "facet/input/mountain-hachure-facet.input.json —— 仅声明地形来源/光照/版心/咬口/分面编排",
+    "artifactState": "deliver/mountain-hachure-facet.package.json —— 派生成件，内嵌输入规格、马赛克与左右页高程、影线统计、门控与核验",
+    "readback": "成件包可被 app/js/facet-core.js verifyPackage 离线回读，也可在制图画布交付台重新打开"
+  },
+  "canvas": {
+    "page": "app/index.html",
+    "directUrl": "app/index.html?facet=1",
+    "deskButton": "#facetDeskBtn（出版分面 · 交付台）",
+    "hooks": "window.__FACET__（whenReady/getState/setMode/setView/openPackageUrl/loadPackageObject/verify）",
+    "sameWork": "交付台默认加载 deliver/mountain-hachure-facet.package.json；导出包可经“打开成件包”回灌，模式/视图状态持久化于 localStorage facet-desk-state-v1"
+  },
+  "commands": {
+    "build": "node tools/build_facets.cjs",
+    "facetChecks": "node tools/run_facet_checks.cjs",
+    "foldBiteCheck": "node tools/fold_bite_check.cjs",
+    "editorClaim": "node tools/editor_claim.cjs",
+    "e2e": "node tools/e2e_facet.mjs",
+    "all": "bash tools/run_verify.sh"
+  },
+  "bundle": [
+    {
+      "role": "input-state",
+      "path": "facet/input/mountain-hachure-facet.input.json",
+      "sha256": "d89162d34fdb48a8705e4653096a877efa86b16d9db279bac55cd8da6ed1dfee",
+      "stateKind": "publication-facet-input"
+    },
+    {
+      "role": "source-tile-west",
+      "path": "tiles/seam-slope-west.tile.json",
+      "sha256": "00566d864a58e80771fd8f9262aeca820ee2a462117fef6dbcf68fe4919d2df5",
+      "id": "seam-west"
+    },
+    {
+      "role": "source-tile-east",
+      "path": "tiles/seam-slope-east.tile.json",
+      "sha256": "4828cdc412a9b26d5bae81c10bcce67994fc915531c9f2e6c00e6df32932c2a1",
+      "id": "seam-east"
+    },
+    {
+      "role": "artifact-package",
+      "path": "deliver/mountain-hachure-facet.package.json",
+      "sha256": "8912d933ca5e116dccbd0a85d810ab78cf83d9384d90b96796dff99558a5bd1d",
+      "format": "mountain-hachure-publication-facet",
+      "stateKind": "publication-facet-artifact"
+    },
+    {
+      "role": "paper-proof-sheet",
+      "path": "deliver/paper-proof-sheet.svg",
+      "sha256": "9ba360616ede5dcb4bb31637ddd2f80533d69de0ed146aca54ae49847062fd12",
+      "mimeType": "image/svg+xml"
+    },
+    {
+      "role": "fold-bite-readback",
+      "path": "deliver/fold-bite-readback.json",
+      "producedBy": "tools/fold_bite_check.cjs",
+      "sha256": null
+    },
+    {
+      "role": "editor-claim-receipt",
+      "path": "deliver/editor-claim-receipt.json",
+      "producedBy": "tools/editor_claim.cjs",
+      "sha256": null
+    },
+    {
+      "role": "facet-report",
+      "path": "verify/facet_report.json",
+      "producedBy": "tools/run_facet_checks.cjs",
+      "sha256": null
+    },
+    {
+      "role": "fold-bite-report",
+      "path": "verify/fold-bite-report.json",
+      "producedBy": "tools/fold_bite_check.cjs",
+      "sha256": null
+    },
+    {
+      "role": "editor-claim-report",
+      "path": "verify/editor-claim.json",
+      "producedBy": "tools/editor_claim.cjs",
+      "sha256": null
+    },
+    {
+      "role": "facet-e2e-report",
+      "path": "verify/facet_e2e_report.json",
+      "producedBy": "tools/e2e_facet.mjs",
+      "sha256": null
+    }
+  ],
+  "keyFacts": {
+    "spineGlobalXM": 1270,
+    "spineColumnF": 63.5,
+    "biteWidthM": 60,
+    "biteColumnsMosaic": [
+      62,
+      63,
+      64,
+      65
+    ],
+    "biteColumnsByPage": {
+      "foldout-left": [
+        62,
+        63
+      ],
+      "foldout-right": [
+        0,
+        1
+      ]
+    },
+    "previewRidgeRuns": [
+      [
+        0,
+        127
+      ]
+    ],
+    "deliveryRidgeRuns": [
+      [
+        0,
+        61
+      ],
+      [
+        66,
+        127
+      ]
+    ],
+    "removedCrestCellCount": 4,
+    "gapBetweenCentersM": 100,
+    "hachureCounts": {
+      "cover": 8192,
+      "west": 4096,
+      "east": 4096
+    },
+    "hachureSegmentsEaten": {
+      "foldout-left": 128,
+      "foldout-right": 128
+    },
+    "continuityMaxDelta": {
+      "edge": 8.659739592076221e-15,
+      "mosaic": 8.548717289613705e-15,
+      "spinePair": 8.548717289613705e-15
+    },
+    "foldPerspective": {
+      "pass": true,
+      "crossSpineMaxStep": 0,
+      "stepRatio": 1
+    },
+    "orientation": {
+      "mirrored": false
+    },
+    "reverseControlCaught": true
+  },
+  "gates": {
+    "inputArtifactSeparated": true,
+    "spineGeometryMatchesInput": true,
+    "previewRidgeContinuous": true,
+    "deliveryRidgeRealInterruption": true,
+    "spineSlopeShadowContinuous": true,
+    "foldPerspectiveContinuity": true,
+    "hachuresSplitAlongSpine": true
+  },
+  "verifyPackageAssertions": 12,
+  "allPass": true
+}
