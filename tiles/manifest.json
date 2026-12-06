@@ -1,0 +1,69 @@
+{
+  "format": "analytic-slope-tile-manifest",
+  "formatVersion": 1,
+  "generatedBy": "tools/build_tiles.py",
+  "root": "tiles/",
+  "tiles": [
+    {
+      "id": "sample-main",
+      "file": "sample-main-ridge-snowpath.tile.json",
+      "title": "同一坡：雪线 / 阴面小路 / 1px 山脊",
+      "kind": "analytic-sample",
+      "default": true,
+      "profile": "P0-ridge-junction"
+    },
+    {
+      "id": "seam-west",
+      "file": "seam-slope-west.tile.json",
+      "title": "拼缝斜坡·西片（第一次生成）",
+      "kind": "cross-tile-seam",
+      "group": "seam-pair",
+      "generationPass": "west-pass"
+    },
+    {
+      "id": "seam-east",
+      "file": "seam-slope-east.tile.json",
+      "title": "拼缝斜坡·东片（第二次生成）",
+      "kind": "cross-tile-seam",
+      "group": "seam-pair",
+      "generationPass": "east-pass"
+    },
+    {
+      "id": "planar-cross-west",
+      "file": "planar-cross-west.tile.json",
+      "title": "平面斜坡横跨两幅图·西幅（45°N）",
+      "kind": "planar-cross",
+      "group": "planar-cross",
+      "generationPass": "west-pass"
+    },
+    {
+      "id": "planar-cross-east",
+      "file": "planar-cross-east.tile.json",
+      "title": "平面斜坡横跨两幅图·东幅（45°N）",
+      "kind": "planar-cross",
+      "group": "planar-cross",
+      "generationPass": "east-pass"
+    }
+  ],
+  "groups": {
+    "sample": {
+      "members": [
+        "sample-main"
+      ]
+    },
+    "seam-pair": {
+      "members": [
+        "seam-west",
+        "seam-east"
+      ],
+      "description": "拼缝处斜坡分两次生成再拼回，同朝向抽测接缝照明"
+    },
+    "planar-cross": {
+      "members": [
+        "planar-cross-west",
+        "planar-cross-east"
+      ],
+      "description": "平面斜坡横跨两幅图，预期坡向与解析坡度匹配"
+    }
+  }
+}

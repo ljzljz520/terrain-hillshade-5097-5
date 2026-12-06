@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>山体晕渲制图台 · 解析斜坡高程瓦片画布</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">▲</span>
+    <div>
+      <h1>山体晕渲制图台</h1>
+      <span class="brand-sub">解析斜坡高程瓦片 · 制图画布 / 亮度剖线 / 拼缝核验</span>
+    </div>
+  </div>
+  <div class="tile-picker">
+    <label for="tileSelect">高程瓦片</label>
+    <select id="tileSelect" title="从 tiles/manifest.json 加载解析斜坡瓦片"></select>
+    <button id="openFileBtn" class="btn" type="button">打开瓦片文件…</button>
+    <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    <button id="exportTileBtn" class="btn" type="button" title="把当前解析输入与画布编辑状态导出为 .tile.json">保存为瓦片</button>
+  </div>
+  <div class="top-actions">
+    <button id="verifyBtn" class="btn btn-primary" type="button">瓦片核验 · 原值回查</button>
+    <button id="checksBtn" class="btn" type="button">拼缝 / 坡向核验</button>
+    <a class="btn" href="../verify/comparison.json" target="_blank" rel="noopener">双侧比对报告</a>
+  </div>
+</header>
+
+<section class="controlbar">
+  <div class="ctrl-group">
+    <span class="ctrl-label" title="光照来向的罗盘方位角，正北=0°，顺时针">光照方位</span>
+    <input type="range" id="azRange" min="0" max="360" step="1" value="180" aria-label="光照方位角">
+    <output id="azVal" class="val">180°</output>
+    <input type="number" id="azNum" min="0" max="360" step="1" value="180" class="num" aria-label="光照方位数值">
+  </div>
+  <div class="ctrl-group">
+    <span class="ctrl-label">太阳高度</span>
+    <input type="range" id="altRange" min="1" max="89" step="1" value="35" aria-label="太阳高度角">
+    <output id="altVal" class="val">35°</output>
+  </div>
+  <div class="ctrl-group">
+    <span class="ctrl-label">垂直夸张</span>
+    <input type="range" id="exagRange" min="0.5" max="3" step="0.1" value="1" aria-label="垂直夸张">
+    <output id="exagVal" class="val">1.0×</output>
+  </div>
+  <div class="ctrl-group layer-group">
+    <span class="ctrl-label">两张底图 / 图层</span>
+    <button class="theme-btn" id="themeSnow" type="button" data-theme="snow">雪线底图</button>
+    <button class="theme-btn" id="themePath" type="button" data-theme="path">阴面小路底图</button>
+    <label class="chk"><input type="checkbox" id="layerHill" checked>晕渲</label>
+    <label class="chk"><input type="checkbox" id="layerSnow">雪线</label>
+    <label class="chk"><input type="checkbox" id="layerPath" checked>小路路口</label>
+    <label class="chk"><input type="checkbox" id="layerTransect" checked>剖线</label>
+    <label class="chk"><input type="checkbox" id="layerGrid">网格</label>
+  </div>
+  <div class="ctrl-group transect-group">
+    <span class="ctrl-label">亮度剖线</span>
+    <div id="transectButtons" class="transect-buttons"></div>
+    <button id="drawTransectBtn" class="btn btn-small" type="button">绘制剖线</button>
+    <button id="resetViewBtn" class="btn btn-small" type="button">复位视图</button>
+  </div>
+</section>
+
+<main class="workspace">
+  <section class="card map-card">
+    <div class="card-head">
+      <h2 id="mapTitle">制图画布 · 瓦片实际绘制</h2>
+      <div id="mapCoord" class="coord-readout">移动鼠标查看格点原值</div>
+    </div>
+    <div class="canvas-wrap" id="mapWrap">
+      <canvas id="mapCanvas"></canvas>
+      <div class="map-hint" id="mapHint">拖动平移 · 滚轮缩放 · 双击复位</div>
+      <div class="scale-bar" id="scaleBar"><span id="scaleBarLine"></span><span id="scaleBarLabel">100 m</span></div>
+      <div class="north-arrow" title="北朝上（行序北→南）"><b>N</b><span>↑</span></div>
+      <div class="mode-badge" id="modeBadge" hidden>剖线绘制模式：在图上依次点击两个端点；按 Esc 取消</div>
+      <div class="loading-badge" id="loadingBadge">正在加载瓦片清单…</div>
+    </div>
+    <div class="map-foot" id="mapFoot"></div>
+  </section>
+
+  <aside class="side-col">
+    <section class="card profile-card">
+      <div class="card-head">
+        <h2>亮度剖线 <span class="h2-sub">与画布晕渲同源计算</span></h2>
+        <label class="chk small"><input type="checkbox" id="showZ">叠加高程 z</label>
+      </div>
+      <canvas id="profileCanvas"></canvas>
+      <div class="profile-readout" id="profileReadout">把鼠标移到剖线曲线上，查看距离 / 亮度 / 高程 / 来源格点</div>
+      <div class="source-note" id="profileSource"></div>
+    </section>
+
+    <section class="card sampling-card">
+      <div class="card-head">
+        <h2>总采样额 · 只够加密一处</h2>
+        <button id="runSamplingBtn" class="btn btn-small" type="button">重新核算选址</button>
+      </div>
+      <div id="samplingBody" class="sampling-body"></div>
+      <div class="mini-row">
+        <figure><canvas id="coarseMini" width="240" height="150"></canvas>
+          <figcaption>粗采样重建（步长 4 · 相位 1）</figcaption></figure>
+        <figure><canvas id="fullMini" width="240" height="150"></canvas>
+          <figcaption>全分辨率 · 独立日照 A=120°/α=25°</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="card provenance-card">
+      <div class="card-head"><h2>来源链 · 原值回查</h2></div>
+      <div id="provenanceBody"></div>
+    </section>
+  </aside>
+</main>
+
+<div class="modal-overlay" id="verifyModal" hidden>
+  <div class="modal modal-lg">
+    <div class="modal-head">
+      <h2>解析斜坡高程瓦片核验 · 从画布回查本次编辑使用的原值</h2>
+      <button class="modal-close" data-close="verifyModal" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="verifyBody"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="checksModal" hidden>
+  <div class="modal modal-xl">
+    <div class="modal-head">
+      <h2>跨瓦片拼缝 · 平面跨图 · 地理/投影方向域核验</h2>
+      <button class="modal-close" data-close="checksModal" aria-label="关闭">×</button>
+    </div>
+    <div class="modal-body" id="checksBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="js/terrain-core.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

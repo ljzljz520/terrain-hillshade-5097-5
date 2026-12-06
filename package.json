@@ -1,0 +1,30 @@
+{
+  "name": "workspace",
+  "version": "1.0.0",
+  "description": "山体晕渲制图台：解析斜坡高程瓦片在制图画布中打开、光照联动亮度剖线与跨瓦片核验",
+  "main": "app/js/terrain-core.js",
+  "scripts": {
+    "start": "node tools/serve.cjs",
+    "serve": "node tools/serve.cjs",
+    "verify": "bash tools/run_verify.sh",
+    "recompute": "python3 -I tools/recompute_profile.py",
+    "node-checks": "node tools/run_node_checks.cjs",
+    "compare": "python3 -I tools/compare_reports.py",
+    "build-tiles": "python3 -I tools/build_tiles.py",
+    "e2e": "node tools/e2e_browser.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ljzljz520/terrain-hillshade-5097-5.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ljzljz520/terrain-hillshade-5097-5/issues"
+  },
+  "homepage": "https://github.com/ljzljz520/terrain-hillshade-5097-5#readme",
+  "dependencies": {
+    "puppeteer": "^23.11.1"
+  }
+}

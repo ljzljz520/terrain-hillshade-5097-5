@@ -1,0 +1,346 @@
+{
+  "tool": "tools/e2e_browser.mjs",
+  "startedAt": "2026-12-06T16:08:30.809Z",
+  "finishedAt": "2026-12-06T16:08:45.174Z",
+  "url": "http://127.0.0.1:8123/app/index.html",
+  "viewport": {
+    "width": 1600,
+    "height": 1000
+  },
+  "total": 34,
+  "passed": 34,
+  "failed": 0,
+  "allPass": true,
+  "checks": [
+    {
+      "name": "瓦片下拉列出 manifest 全部 5 块瓦片且默认选中 sample-main",
+      "pass": true,
+      "detail": {
+        "selectCount": 5,
+        "selectedId": "sample-main"
+      }
+    },
+    {
+      "name": "页面已加载双侧比对结论 overallPass=true（19/19）",
+      "pass": true,
+      "detail": {
+        "overallPass": true,
+        "passed": 19,
+        "items": 19
+      }
+    },
+    {
+      "name": "画布来源说明读到 verify/comparison.json",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "浏览器首屏 P0 亮度剖线与 Node 实测逐点一致（默认 A=180/α=35）",
+      "pass": true,
+      "detail": {
+        "diff": 0,
+        "lenA": 289,
+        "lenB": 289
+      }
+    },
+    {
+      "name": "P0 k=144 脊点高程 1871.640445 m（单像素山脊 +60 m）",
+      "pass": true,
+      "detail": {
+        "k144z": 1871.6404448046067
+      }
+    },
+    {
+      "name": "地图 canvas 已绘制且含晕渲暗像素",
+      "pass": true,
+      "detail": {
+        "width": 1096,
+        "height": 640,
+        "min": 2,
+        "max": 255,
+        "mean": 125.40412152144161,
+        "darkPixels": 496915
+      }
+    },
+    {
+      "name": "采样面板给出唯一加密选址且两证人一致",
+      "pass": true,
+      "detail": "总加密预算49 样点（唯一补丁 49 = 7×7）粗采样晶格步长 4 / 相位 (1,2)，共 1200 点粗采样山脊残差0.00 m（单像素脊整列错过）全分辨率脊振幅60.0 m @ 列 80独立日照偶极反差0.805（粗重建 0.0000）可读路口核对J-ridge-trail 距脊线 0 m；补丁窗亮度极差 0.805选址结论两证人一致 → 加密 [80,60]唯一加密预算（49 样点 = "
+    },
+    {
+      "name": "粗采样迷你图：重建为均匀平面（36000 像素中 exact=72 占 35000+）且有红色目标标记",
+      "pass": true,
+      "detail": {
+        "graySpread": 9,
+        "grayN": 35791,
+        "redMark": 125,
+        "allMin": 72,
+        "allMax": 220,
+        "exact72": 35775
+      }
+    },
+    {
+      "name": "全分辨率迷你图：独立日照黑白偶极反差强烈（通道极差>80）且有红色补丁框",
+      "pass": true,
+      "detail": {
+        "graySpread": 205,
+        "grayN": 35898,
+        "redMark": 68,
+        "allMin": 0,
+        "allMax": 220,
+        "exact72": 33252
+      }
+    },
+    {
+      "name": "光照方位控件双向同步到 205°",
+      "pass": true,
+      "detail": {
+        "range": "205",
+        "num": "205",
+        "val": "205°"
+      }
+    },
+    {
+      "name": "画布调方位后 P0 剖线与核验样例 az205 逐点一致",
+      "pass": true,
+      "detail": {
+        "diff": 0,
+        "lenA": 289,
+        "lenB": 289
+      }
+    },
+    {
+      "name": "拖动地图改变平移视图",
+      "pass": true,
+      "detail": {
+        "before": {
+          "s": 5.133333333333334,
+          "tx": 137.33333333333331,
+          "ty": 12
+        },
+        "after": {
+          "s": 5.133333333333334,
+          "tx": 327.3333333333333,
+          "ty": 108
+        }
+      }
+    },
+    {
+      "name": "滚轮缩放改变比例尺（以光标为锚）",
+      "pass": true,
+      "detail": {
+        "sBeforeZoom": 5.133333333333334,
+        "sAfter": 7.012927424217997
+      }
+    },
+    {
+      "name": "剖线悬停 k=144 显示距离/亮度/脊点原值高程",
+      "pass": true,
+      "detail": "k=144 · d=1440 m · 亮度 I=0.3467 · z=1871.64 m · 采样索引 (80.00,60.00) · 原值格点 elevation[60][80]=1871.6404 m"
+    },
+    {
+      "name": "比例尺已按当前缩放给出整数米标注",
+      "pass": true,
+      "detail": {
+        "scaleLabelBefore": "200 m"
+      }
+    },
+    {
+      "name": "雪线底图：雪线层开、小路层关、按钮高亮",
+      "pass": true,
+      "detail": {
+        "snow": true,
+        "path": false,
+        "snowBtnActive": true,
+        "pathBtnActive": false
+      }
+    },
+    {
+      "name": "阴面小路底图：小路层开、雪线层关、按钮高亮",
+      "pass": true,
+      "detail": {
+        "snow": false,
+        "path": true,
+        "pathBtnActive": true
+      }
+    },
+    {
+      "name": "核验模态显示 analytic 全格点复核通过",
+      "pass": true,
+      "detail": "✓ 解析复核通过：按 analytic 原值重算 19200 个格点，与瓦片存储高程最大差 0（完全一致） m（容差 1e-6 m）本次编辑使用的解析原值（tile.analytic）参数值输入 IDmain-sample-input-v1解析平面坡向 aspect（下坡方位）0°解析坡度 slope16°原点高程 zAtOrigin (X=0,Y=0)2150 m脊特征ridge-spur-one-pixel：north-south @1600 m，半宽 20 m，振幅 60 m（triangle）雪线1900 m（[[0,75.407319],[159,75.407319]]）默认画布光照"
+    },
+    {
+      "name": "格点回查默认 (80,60) 给出存储原值 1871.640445 与坡向 0°/坡度 16°/当前亮度",
+      "pass": true,
+      "detail": "格点，与瓦片存储高程最大差 0（完全一致） m（容差 1e-6 m）本次编辑使用的解析原值（tile.analytic）参数值输入 IDmain-sample-input-v1解析平面坡向 aspect（下坡方位）0°解析坡度 slope16°原点高程 zAtOrigin (X=0,Y=0)2150 m脊特征ridge-spur-one-pixel：north-south @1600 m，半宽 20 m，振幅 60 m（triangle）雪线1900 m（[[0,75.407319],[159,75.407319]]）默认画布光照{\"azimuthDeg\":180,\"altitudeDeg\":35,\"zExaggeration\":1,\"convention\":\"azimuth=光照来向顺时针方位角(正北0)；altitude=太阳高度角\"}独立核对日照{\"azimuthDeg\":120,\"al"
+    },
+    {
+      "name": "格点查询可切换到 (i=40,j=75) 并回查原值与地理坐标",
+      "pass": true,
+      "detail": "格点 index = [i=40 (列, 西→东), j=75 (行, 北→南)]\n存储原值   elevation[75][40] = 1897.664061 m\n解析重算   analytic 求值             = 1897.664061 m  (差 0（完全一致） m)\n地面坐标   X(E)=800.0 m, Y(N)=880.0 m\n地理坐标   lon=100.008308°E, lat=29.986510°N （dx=20 m, dy=20 m）\n梯度       gx=dz/dX=0.0"
+    },
+    {
+      "name": "核验模态含“坡向与解析坡度匹配”预期结论",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "核验模态含 45°N 朴素地理域约 9.7° 偏差与纬度尺度表",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "核验模态含拼缝 1e-15 级照明一致结论",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "API 拼缝探针 pass 且边缘差 < 1e-10",
+      "pass": true,
+      "detail": {
+        "edge": 8.659739592076221e-15,
+        "mosaic": 8.548717289613705e-15
+      }
+    },
+    {
+      "name": "API 平面跨图两侧投影域均为 135°/12°",
+      "pass": true,
+      "detail": {
+        "west": {
+          "domain": "projected",
+          "latDeg": 45,
+          "dxUsed": 20,
+          "dyUsed": 20,
+          "scaleNote": "grid.dx_m/dy_m",
+          "cellIndex": [
+            24,
+            24
+          ],
+          "gx": -0.15030018614256732,
+          "gy": 0.15030018614256732,
+          "aspectDeg": 135,
+          "slopeDeg": 11.999999999999853
+        },
+        "east": {
+          "domain": "projected",
+          "latDeg": 45,
+          "dxUsed": 20,
+          "dyUsed": 20,
+          "scaleNote": "grid.dx_m/dy_m",
+          "cellIndex": [
+            24,
+            24
+          ],
+          "gx": -0.150300186142573,
+          "gy": 0.15030018614256732,
+          "aspectDeg": 134.99999999999892,
+          "slopeDeg": 12.000000000000075
+        }
+      }
+    },
+    {
+      "name": "从核验模态在画布打开 planar-cross-west（48×48, 45°N）",
+      "pass": true,
+      "detail": {
+        "planarTitle": "制图画布 · 平面斜坡横跨两幅图（45°N）",
+        "planarFoot": "瓦片 planar-cross-west网格 48×48 · 格距 20/20 m光照 A=315° α=45° 夸张=1剖线 auto-mid · 241 点 / 780 m"
+      }
+    },
+    {
+      "name": "重载后恢复同一瓦片与光照方位 205°",
+      "pass": true,
+      "detail": {
+        "light": {
+          "azimuthDeg": 205,
+          "altitudeDeg": 35,
+          "zExaggeration": 1,
+          "convention": "azimuth=光照来向顺时针方位角(正北0)；altitude=太阳高度角"
+        }
+      }
+    },
+    {
+      "name": "重载后恢复用户平移后的视图（原位置复核，逐字段一致）",
+      "pass": true,
+      "detail": {
+        "pre": {
+          "s": 5.133333333333334,
+          "tx": -114.74665323893231,
+          "ty": -64.79998779296875
+        },
+        "post": {
+          "s": 5.133333333333334,
+          "tx": -114.74665323893231,
+          "ty": -64.79998779296875
+        }
+      }
+    },
+    {
+      "name": "重载后 P0 剖线在原位置复现 az205 核验样例",
+      "pass": true,
+      "detail": {
+        "diff": 0,
+        "lenA": 289,
+        "lenB": 289
+      }
+    },
+    {
+      "name": "导出瓦片保留完整高程矩阵与 canvasEdit（az205/视图/剖线）",
+      "pass": true,
+      "detail": {
+        "rows": 120,
+        "cols": 160,
+        "canvasEdit": {
+          "light": {
+            "azimuthDeg": 205,
+            "altitudeDeg": 35,
+            "zExaggeration": 1,
+            "convention": "azimuth=光照来向顺时针方位角(正北0)；altitude=太阳高度角"
+          },
+          "transect": "P0-ridge-junction"
+        }
+      }
+    },
+    {
+      "name": "清空 localStorage 后用导出瓦片重开，内嵌 canvasEdit 恢复原光照/剖线且数值一致",
+      "pass": true,
+      "detail": {
+        "diff": 0,
+        "lenA": 289,
+        "lenB": 289
+      }
+    },
+    {
+      "name": "重开后出现成功提示",
+      "pass": true,
+      "detail": "已在制图画布打开：同一坡 · 雪线底图与阴面小路底图（含单像素山脊）"
+    },
+    {
+      "name": "浏览器无未捕获页面异常",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "浏览器控制台无应用级 error（favicon 404 除外）",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "pageErrors": [],
+  "screenshots": [
+    "e2e-01-main-path-default.png",
+    "e2e-02-sampling-panel.png",
+    "e2e-03-map-pan-zoom-az205.png",
+    "e2e-04-profile-hover-k144.png",
+    "e2e-05-theme-snowline.png",
+    "e2e-06-theme-path.png",
+    "e2e-07-verify-modal.png",
+    "e2e-08-cell-locate-map.png",
+    "e2e-09-checks-modal.png",
+    "e2e-10-planar-west-canvas.png",
+    "e2e-11-after-reload-restored.png",
+    "e2e-12-reopened-from-export-file.png"
+  ]
+}

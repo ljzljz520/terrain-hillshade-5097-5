@@ -1,0 +1,350 @@
+{
+  "tool": "tools/compare_reports.py",
+  "tolerances": {
+    "shade": 1e-09,
+    "zM": 1e-07,
+    "scalar": 1e-08,
+    "seam": 1e-10
+  },
+  "overallPass": true,
+  "itemCount": 19,
+  "passedCount": 19,
+  "items": [
+    {
+      "item": "profile[P0-ridge-junction] 亮度剖线独立复算 vs 画布实测",
+      "pass": true,
+      "detail": {
+        "length": 289,
+        "maxAbsShadeDiff": 0.0,
+        "maxAbsZDiffM": 0.0,
+        "maxAbsDistDiff": 0.0,
+        "shadeTol": 1e-09
+      }
+    },
+    {
+      "item": "profile[P1-snowline] 亮度剖线独立复算 vs 画布实测",
+      "pass": true,
+      "detail": {
+        "length": 169,
+        "maxAbsShadeDiff": 0.0,
+        "maxAbsZDiffM": 0.0,
+        "maxAbsDistDiff": 0.0,
+        "shadeTol": 1e-09
+      }
+    },
+    {
+      "item": "profile[P0-independent-sun] 亮度剖线独立复算 vs 画布实测",
+      "pass": true,
+      "detail": {
+        "length": 289,
+        "maxAbsShadeDiff": 0.0,
+        "maxAbsZDiffM": 0.0,
+        "maxAbsDistDiff": 0.0,
+        "shadeTol": 1e-09
+      }
+    },
+    {
+      "item": "profile[P0-canvas-edit-az205] 亮度剖线独立复算 vs 画布实测",
+      "pass": true,
+      "detail": {
+        "length": 289,
+        "maxAbsShadeDiff": 0.0,
+        "maxAbsZDiffM": 0.0,
+        "maxAbsDistDiff": 0.0,
+        "shadeTol": 1e-09
+      }
+    },
+    {
+      "item": "analytic 复核两侧结论一致且均通过",
+      "pass": true,
+      "detail": {
+        "pythonMaxDiffM": 0.0,
+        "nodeMaxDiffM": 0
+      }
+    },
+    {
+      "item": "主样例中心坡向/坡度两侧一致",
+      "pass": true,
+      "detail": {
+        "python": [
+          0.0,
+          16.00000000000005
+        ],
+        "node": [
+          0,
+          16.000000000000053
+        ]
+      }
+    },
+    {
+      "item": "planar-cross-west / projected 坡向坡度两侧一致",
+      "pass": true,
+      "detail": {
+        "pythonAspect": 135.0,
+        "nodeAspect": 135,
+        "pythonSlope": 11.999999999999853,
+        "nodeSlope": 11.999999999999853
+      }
+    },
+    {
+      "item": "planar-cross-west / geographicCorrected 坡向坡度两侧一致",
+      "pass": true,
+      "detail": {
+        "pythonAspect": 135.0,
+        "nodeAspect": 135,
+        "pythonSlope": 11.999999999999853,
+        "nodeSlope": 11.999999999999853
+      }
+    },
+    {
+      "item": "planar-cross-west / geographicNaive 坡向坡度两侧一致",
+      "pass": true,
+      "detail": {
+        "pythonAspect": 144.73561031724535,
+        "nodeAspect": 144.73561031724535,
+        "pythonSlope": 89.99720081300634,
+        "nodeSlope": 89.99720081300634
+      }
+    },
+    {
+      "item": "planar-cross-west 投影域坡向匹配解析 135°/12°（预期：坡向与解析坡度匹配）",
+      "pass": true,
+      "detail": {
+        "aspectDeg": 135.0,
+        "slopeDeg": 11.999999999999853
+      }
+    },
+    {
+      "item": "planar-cross-east / projected 坡向坡度两侧一致",
+      "pass": true,
+      "detail": {
+        "pythonAspect": 134.99999999999892,
+        "nodeAspect": 134.99999999999892,
+        "pythonSlope": 12.000000000000075,
+        "nodeSlope": 12.000000000000075
+      }
+    },
+    {
+      "item": "planar-cross-east / geographicCorrected 坡向坡度两侧一致",
+      "pass": true,
+      "detail": {
+        "pythonAspect": 134.99999999999892,
+        "nodeAspect": 134.99999999999892,
+        "pythonSlope": 12.000000000000075,
+        "nodeSlope": 12.000000000000075
+      }
+    },
+    {
+      "item": "planar-cross-east / geographicNaive 坡向坡度两侧一致",
+      "pass": true,
+      "detail": {
+        "pythonAspect": 144.73561031724432,
+        "nodeAspect": 144.73561031724432,
+        "pythonSlope": 89.99720081300634,
+        "nodeSlope": 89.99720081300634
+      }
+    },
+    {
+      "item": "planar-cross-east 投影域坡向匹配解析 135°/12°（预期：坡向与解析坡度匹配）",
+      "pass": true,
+      "detail": {
+        "aspectDeg": 134.99999999999892,
+        "slopeDeg": 12.000000000000075
+      }
+    },
+    {
+      "item": "纬度扫描偏差表两侧一致（0/30/45/60° × 三域）",
+      "pass": true,
+      "detail": [
+        {
+          "lat": 0,
+          "mode": "projected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 0,
+          "mode": "geographicCorrected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 0,
+          "mode": "geographicNaive",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 30,
+          "mode": "projected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 30,
+          "mode": "geographicCorrected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 30,
+          "mode": "geographicNaive",
+          "pyErr": 4.106605350869131,
+          "nodeErr": 4.106605350869131,
+          "diff": 0.0
+        },
+        {
+          "lat": 45,
+          "mode": "projected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 45,
+          "mode": "geographicCorrected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 45,
+          "mode": "geographicNaive",
+          "pyErr": 9.735610317245346,
+          "nodeErr": 9.735610317245346,
+          "diff": 0.0
+        },
+        {
+          "lat": 60,
+          "mode": "projected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 60,
+          "mode": "geographicCorrected",
+          "pyErr": 0.0,
+          "nodeErr": 0,
+          "diff": 0.0
+        },
+        {
+          "lat": 60,
+          "mode": "geographicNaive",
+          "pyErr": 18.434948822922024,
+          "nodeErr": 18.434948822922024,
+          "diff": 0.0
+        }
+      ]
+    },
+    {
+      "item": "拼缝照明抽测两侧一致且接缝左右亮度相同",
+      "pass": true,
+      "detail": {
+        "python": {
+          "edge": 8.659739592076221e-15,
+          "mosaic": 8.548717289613705e-15
+        },
+        "node": {
+          "edge": 8.659739592076221e-15,
+          "mosaic": 8.548717289613705e-15
+        }
+      }
+    },
+    {
+      "item": "接缝左缘逐行亮度数组两侧一致",
+      "pass": true,
+      "detail": {
+        "maxAbsDiff": 0.0,
+        "length": 64
+      }
+    },
+    {
+      "item": "采样加密规划标量两侧一致",
+      "pass": true,
+      "detail": [
+        {
+          "metric": "coarse.ridgeResidualMaxM",
+          "python": 0.0,
+          "node": 0,
+          "diff": 0.0
+        },
+        {
+          "metric": "full.ridgeResidualMaxM",
+          "python": 60.0,
+          "node": 60,
+          "diff": 0.0
+        },
+        {
+          "metric": "sunCouplet.contrast",
+          "python": 0.8052900398469,
+          "node": 0.8052900398469,
+          "diff": 0.0
+        },
+        {
+          "metric": "sunCouplet.minShade",
+          "python": 0.0,
+          "node": 0,
+          "diff": 0.0
+        },
+        {
+          "metric": "sunCouplet.maxShade",
+          "python": 0.8052900398469,
+          "node": 0.8052900398469,
+          "diff": 0.0
+        },
+        {
+          "metric": "sunCouplet.coarseContrast",
+          "python": 0.0,
+          "node": 0,
+          "diff": 0.0
+        },
+        {
+          "metric": "junction.readability",
+          "python": 0.8052900398469016,
+          "node": 0.8052900398469016,
+          "diff": 0.0
+        },
+        {
+          "metric": "junction.distanceToRidgeM",
+          "python": 0.0,
+          "node": 0,
+          "diff": 0.0
+        }
+      ]
+    },
+    {
+      "item": "两证人核对结论：唯一加密补丁落在山脊×路口同址",
+      "pass": true,
+      "detail": {
+        "python": {
+          "targetIndex": [
+            80,
+            60
+          ],
+          "allocate": "one-patch",
+          "witnessesAgree": true
+        },
+        "node": {
+          "targetIndex": [
+            80,
+            60
+          ],
+          "allocate": "one-patch",
+          "witnessesAgree": true,
+          "rationale": "唯一加密预算（49 样点 = 7×7）分配给山脊×可读路口 J 同址补丁；独立日照（A=120°,α=25°，不随画布光照控件变化）测得最强明暗偶极，路口与脊线距离 0 m，两项独立核对一致。"
+        }
+      }
+    }
+  ],
+  "summary": {
+    "profileP0MaxAbsShadeDiff": 0.0,
+    "pythonAllPass": true,
+    "nodeAllPass": true
+  }
+}
